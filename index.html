@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Private Clipboard</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --ink: #1b4332;
+      --muted: #2d6a4f;
+      --card: #ffffff;
+      --line: #d8f3dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { font-size: 1.75rem; margin: 0 0 0.35rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+    h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: #e8f5e9; width: 38%; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    .note {
+      margin-top: 2.5rem;
+      padding: 1rem;
+      background: #e8f5e9;
+      border-left: 4px solid var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — Private Clipboard</h1>
+    <p class="meta">
+      Last updated: 11 December 2026<br />
+      App: Private Clipboard for Android (<code>com.privateclipboard.app</code>)<br />
+      Companion: Private Clipboard for macOS (separate install)
+    </p>
+
+    <p>
+      Private Clipboard is a <strong>local-only</strong> clipboard sync product.
+      There is <strong>no cloud backend</strong>, no user accounts, no analytics,
+      no advertising, and no third-party clipboard service.
+    </p>
+    <p>
+      This policy describes how the Android app and its Mac companion handle
+      information on your devices.
+    </p>
+
+    <h2>Summary</h2>
+    <table>
+      <tr><th>Accounts</th><td>None</td></tr>
+      <tr><th>Cloud / our servers</th><td>None — we do not operate a clipboard backend</td></tr>
+      <tr><th>Analytics / ads / crash reporters</th><td>None</td></tr>
+      <tr><th>Clipboard content</th><td>May sync <strong>plain text</strong> between your paired Mac and phone over your <strong>local network</strong> only; never logged by the app</td></tr>
+      <tr><th>Clipboard history</th><td>Android does <strong>not</strong> store clipboard history. The Mac may keep an encrypted <strong>on-device</strong> history that is <strong>never</strong> shared with Android</td></tr>
+      <tr><th>Sale of data</th><td>We do not sell personal data</td></tr>
+    </table>
+
+    <h2>What the apps do</h2>
+    <ol>
+      <li>You pair one Android phone with one Mac on the same local network (typically Wi‑Fi), using a QR code and explicit approval on both devices.</li>
+      <li>After pairing and connecting, plain-text clipboard updates can be sent between the devices over <strong>TLS with certificate pinning</strong>.</li>
+      <li>Sync can be paused. Disconnecting keeps the pairing unless you revoke it.</li>
+    </ol>
+
+    <h2>Data processed on your devices</h2>
+    <h3>Clipboard text</h3>
+    <ul>
+      <li>When sync is enabled and devices are connected, <strong>plain text</strong> you copy may be transmitted between your Mac and your phone over the local network.</li>
+      <li>Clipboard content is <strong>not</strong> written to app logs.</li>
+      <li>Clipboard content is <strong>not</strong> uploaded to any developer-operated server (there is none).</li>
+      <li>Offline devices do not receive queued clipboard updates.</li>
+    </ul>
+
+    <h3>Pairing and device identity</h3>
+    <p>Stored <strong>on your devices only</strong>:</p>
+    <ul>
+      <li>A device identity (key material in Android Keystore / macOS Keychain where applicable)</li>
+      <li>Peer certificate fingerprint / pairing metadata needed to reconnect securely</li>
+      <li>Optional saved Mac host address for reconnect</li>
+    </ul>
+    <p>
+      Revoking pairing clears peer trust material on that device. Uninstalling or
+      clearing app data removes local app state.
+    </p>
+
+    <h3>Diagnostics</h3>
+    <p>
+      Optional in-app diagnostics (for example ping / test messages) are for
+      verifying the local connection. They are not clipboard content and are not
+      sent to us.
+    </p>
+
+    <h2>Permissions (Android)</h2>
+    <table>
+      <tr><th>Camera</th><td>Scan the Mac pairing QR code inside the app. Not used for photos, recording, or background capture.</td></tr>
+      <tr><th>Internet / network state</th><td>Local-network TLS sessions to your paired Mac.</td></tr>
+      <tr><th>Notifications</th><td>Show the session notification while a keep-alive foreground service is running.</td></tr>
+      <tr><th>Foreground service (dataSync)</th><td>Keep the authenticated local session alive while you have connected / sync active. The notification is visible while this runs.</td></tr>
+    </table>
+
+    <h2>Network destinations</h2>
+    <p>
+      Clipboard and pairing traffic stay on your <strong>local network</strong>
+      between your devices. The app does not add cloud sync, relay servers, push
+      delivery of clipboard content, or account-backed storage.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      Private Clipboard is a general productivity utility. It is
+      <strong>not directed at children</strong> and does not knowingly collect
+      personal information from children. We do not operate an online service
+      that profiles users.
+    </p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li>Pause sync or disconnect at any time in the app (or Mac menu bar agent).</li>
+      <li>Revoke pairing to clear peer trust.</li>
+      <li>Uninstall the app / clear app data to remove local Android state.</li>
+      <li>On Android, deny camera or notification permission; pairing via QR or background keep-alive may be limited accordingly.</li>
+    </ul>
+
+    <h2>Changes</h2>
+    <p>
+      We may update this policy when the product changes. The “Last updated” date
+      at the top will change. Continued use after an update means you accept the
+      revised policy for that version.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For privacy questions about Private Clipboard, contact the developer using
+      the email address listed on the Google Play Store listing for
+      <strong>Private Clipboard</strong> (<code>com.privateclipboard.app</code>).
+    </p>
+
+    <p class="note">
+      Canonical source in the project repo: <code>docs/privacy-policy.md</code>.
+      Host this HTML page over HTTPS and paste the public URL into Google Play Console
+      → App content → Privacy policy.
+    </p>
+  </main>
+</body>
+</html>
